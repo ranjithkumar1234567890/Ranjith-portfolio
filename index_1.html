@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ranjith Kumar — UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#fd6f00;
+  --orange-dark:#e46400;
+  --white:#ffffff;
+  --white-muted:rgba(255,255,255,0.75);
+  --white-dim:rgba(255,255,255,0.5);
+  --white-faint:rgba(255,255,255,0.08);
+  --bg:#121212;
+  --card-bg:rgba(255,255,255,0.04);
+  --grad:linear-gradient(94deg,#fd6f00 0%,#e46400 100%);
+  --grad-text:linear-gradient(90deg,#984300 0%,#fd6f00 46%,#ca5900 100%);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Lato',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* ── TYPOGRAPHY ── */
+.orange-text{
+  background:var(--grad-text);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.orange-grad-text{
+  background:var(--grad);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+/* ── BUTTONS ── */
+.btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 40px;border-radius:8px;
+  background:var(--grad);
+  color:#fff;font-weight:700;font-size:1rem;letter-spacing:.03em;
+  border:none;cursor:pointer;text-decoration:none;transition:opacity .2s;
+  white-space:nowrap;
+}
+.btn-primary:hover{opacity:.88}
+.btn-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 40px;border-radius:8px;
+  background:transparent;border:2px solid var(--white-muted);
+  color:var(--white-muted);font-weight:700;font-size:1rem;letter-spacing:.03em;
+  cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s;
+  white-space:nowrap;
+}
+.btn-outline:hover{border-color:#fff;color:#fff}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 80px;
+  background:rgba(18,18,18,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav-logo img{width:44px;height:44px}
+.nav-links{
+  display:flex;align-items:center;gap:48px;list-style:none;
+}
+.nav-links a{
+  color:var(--white-muted);font-weight:500;font-size:1rem;
+  text-decoration:none;letter-spacing:.04em;transition:color .2s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--orange)}
+.nav-links a.active{font-weight:700}
+.nav-cta{flex-shrink:0}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;cursor:pointer;
+  background:none;border:none;padding:4px;
+}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+.mobile-menu{
+  display:none;position:fixed;inset:0;z-index:99;
+  background:rgba(18,18,18,.97);backdrop-filter:blur(16px);
+  flex-direction:column;align-items:center;justify-content:center;gap:40px;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  color:#fff;font-size:1.5rem;font-weight:700;text-decoration:none;
+  letter-spacing:.06em;transition:color .2s;
+}
+.mobile-menu a:hover{color:var(--orange)}
+.mobile-close{
+  position:absolute;top:24px;right:24px;background:none;border:none;
+  color:#fff;font-size:1.8rem;cursor:pointer;
+}
+
+/* ── SECTIONS ── */
+section{width:100%;padding:100px 80px}
+.section-inner{max-width:1280px;margin:0 auto}
+.section-title{
+  font-size:clamp(2rem,4vw,2.5rem);font-weight:700;
+  letter-spacing:.05em;margin-bottom:12px;
+  color:rgba(255,255,255,.9);
+}
+.section-sub{
+  font-size:1.1rem;color:var(--white-dim);
+  letter-spacing:.03em;margin-bottom:64px;text-align:center;
+}
+.center{text-align:center}
+
+/* ── HERO ── */
+#hero{
+  padding:80px 80px 100px;
+  position:relative;overflow:hidden;
+}
+.hero-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:60px;
+}
+.hero-text{flex:1;min-width:0}
+.hero-greeting{
+  font-size:1.3rem;font-weight:600;
+  color:rgba(255,255,255,.7);letter-spacing:.06em;margin-bottom:4px;
+}
+.hero-name{
+  font-size:clamp(1.8rem,3vw,2rem);font-weight:700;
+  color:rgba(255,255,255,.85);letter-spacing:.05em;margin-bottom:10px;
+}
+.hero-title{
+  font-size:clamp(3rem,7vw,5rem);font-weight:900;
+  letter-spacing:.05em;line-height:1.1;margin-bottom:32px;
+}
+.hero-stats{
+  display:flex;gap:0;
+  background:rgba(255,255,255,.04);
+  border-radius:10px;padding:20px 24px;
+  margin:40px 0;width:fit-content;
+}
+.hero-stat{
+  display:flex;flex-direction:column;gap:6px;
+  padding:6px 32px 6px 0;
+}
+.hero-stat:not(:last-child){
+  margin-right:32px;
+  border-right:1px solid rgba(255,255,255,.2);
+}
+.hero-stat-num{font-size:1.4rem;font-weight:800;color:var(--orange)}
+.hero-stat-label{font-size:1rem;font-weight:700;color:rgba(255,255,255,.7)}
+.hero-btns{display:flex;gap:20px;flex-wrap:wrap}
+.hero-photo{
+  flex-shrink:0;
+  width:clamp(280px,35vw,520px);
+  height:clamp(280px,35vw,520px);
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.hero-social-bar{display:none}
+
+/* ── SERVICES ── */
+#services{background:transparent}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+.service-card{
+  background:var(--card-bg);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:24px;padding:40px 32px;
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+  text-align:center;transition:border-color .3s,transform .3s;
+}
+.service-card:hover{border-color:rgba(253,111,0,.3);transform:translateY(-4px)}
+.service-icon{width:64px;height:64px;object-fit:contain}
+.service-name{
+  font-size:1.3rem;font-weight:700;color:var(--orange);letter-spacing:.03em;
+}
+.service-desc{font-size:1rem;color:rgba(255,255,255,.65);line-height:1.7}
+
+/* ── ABOUT ── */
+#about{background:transparent}
+.about-inner{
+  display:flex;align-items:flex-start;gap:80px;
+}
+.about-photo{
+  flex-shrink:0;
+  width:clamp(260px,35vw,480px);
+  height:clamp(320px,42vw,580px);
+  border-radius:16px;
+  overflow:hidden;
+  background:var(--card-bg);
+}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about-text{flex:1;min-width:0}
+.about-desc{
+  font-size:1.05rem;color:rgba(255,255,255,.75);
+  line-height:1.9;margin-bottom:36px;
+  text-align:justify;
+}
+.about-download{display:flex;align-items:center;gap:10px}
+.about-download img{width:22px;height:22px;filter:invert(1)}
+
+/* ── SKILLS ── */
+#skills{background:transparent;padding-top:0}
+.skills-grid{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:48px;
+}
+.skill-item{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  width:160px;
+}
+.skill-ring{
+  width:120px;height:120px;
+  border-radius:50%;
+  border:3px solid rgba(253,111,0,.3);
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(253,111,0,.06);
+  position:relative;
+}
+.skill-ring svg{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px)}
+.skill-ring-inner{width:80px;height:80px;display:flex;align-items:center;justify-content:center}
+.skill-ring-inner img{width:56px;height:56px;object-fit:contain}
+.skill-pct{
+  font-size:1.5rem;font-weight:700;
+}
+.skill-label{font-size:1rem;font-weight:700;color:rgba(255,255,255,.8);text-align:center}
+
+/* ── PORTFOLIO ── */
+#portfolio{background:transparent}
+.portfolio-filters{
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:48px;
+}
+.filter-btn{
+  padding:10px 28px;border-radius:8px;
+  background:rgba(255,255,255,.08);
+  color:rgba(255,255,255,.75);
+  font-weight:700;font-size:.9rem;letter-spacing:.03em;
+  border:none;cursor:pointer;transition:background .2s,color .2s;
+}
+.filter-btn.active{background:var(--grad);color:#fff}
+.filter-btn:hover:not(.active){background:rgba(255,255,255,.14);color:#fff}
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:24px;
+}
+.portfolio-item{border-radius:16px;overflow:hidden;background:var(--card-bg)}
+.portfolio-item img{
+  width:100%;aspect-ratio:1;object-fit:cover;
+  display:block;transition:transform .4s;
+  mix-blend-mode:exclusion;
+}
+.portfolio-item:hover img{transform:scale(1.04)}
+.portfolio-caption{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 16px;background:rgba(255,255,255,.06);
+}
+.portfolio-caption .name{font-weight:700;font-size:.95rem;color:rgba(255,255,255,.85)}
+.portfolio-caption .cat{font-weight:700;font-size:.85rem;color:rgba(255,255,255,.5)}
+
+/* ── CONTACT ── */
+#contact{background:transparent}
+.contact-form{
+  display:flex;flex-direction:column;gap:20px;
+  max-width:1020px;margin:0 auto;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-field{
+  width:100%;padding:14px 24px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;
+  color:rgba(255,255,255,.75);
+  font-family:'Lato',sans-serif;font-size:.95rem;
+  outline:none;transition:border-color .2s;
+  resize:none;
+}
+.form-field::placeholder{color:rgba(255,255,255,.4)}
+.form-field:focus{border-color:rgba(253,111,0,.5)}
+select.form-field option{background:#1e1e1e;color:#fff}
+.form-submit{display:flex;justify-content:flex-end}
+
+/* ── FOOTER ── */
+footer{
+  background:rgba(255,255,255,.04);
+  padding:48px 80px 24px;
+  display:flex;flex-direction:column;align-items:center;gap:32px;
+}
+.footer-logo img{width:44px;height:44px}
+.footer-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:48px;list-style:none}
+.footer-nav a{
+  color:rgba(255,255,255,.7);font-weight:500;font-size:1rem;
+  text-decoration:none;letter-spacing:.04em;transition:color .2s;
+}
+.footer-nav a:hover{color:#fff}
+.footer-social{display:flex;gap:32px;align-items:center}
+.footer-social-item{display:flex;align-items:center;gap:10px;transition:opacity .2s}
+.footer-social-item:hover{opacity:.75}
+.footer-social-item span{
+  font-weight:700;font-size:1rem;color:rgba(255,255,255,.75);letter-spacing:.03em;
+}
+.footer-divider{width:100%;height:1px;background:rgba(255,255,255,.1)}
+.footer-copy{font-size:.9rem;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.03em}
+.footer-icons-row{display:flex;align-items:center;gap:32px;flex-wrap:wrap;justify-content:center}
+
+/* icon placeholders */
+.icon-svg{width:24px;height:24px;opacity:.7}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  nav{padding:16px 40px}
+  section{padding:80px 40px}
+  #hero{padding:60px 40px 80px}
+  footer{padding:40px 40px 20px}
+  .about-inner{gap:48px}
+}
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero-inner{flex-direction:column-reverse;align-items:center;text-align:center}
+  .hero-photo{width:min(320px,80vw);height:min(320px,80vw)}
+  .hero-stats{margin:32px auto}
+  .hero-btns{justify-content:center}
+  .about-inner{flex-direction:column;align-items:center}
+  .about-photo{width:min(340px,85vw);height:min(400px,85vw)}
+  .about-desc{text-align:left}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  nav{padding:14px 20px}
+  section{padding:64px 20px}
+  #hero{padding:48px 20px 64px}
+  footer{padding:32px 20px 16px}
+  .hero-stats{flex-direction:column;gap:0;width:100%}
+  .hero-stat{border-right:none !important;border-bottom:1px solid rgba(255,255,255,.15);padding:12px 0 !important;margin-right:0 !important}
+  .hero-stat:last-child{border-bottom:none}
+  .skills-grid{gap:28px}
+  .skill-item{width:130px}
+  .footer-social{flex-direction:column;gap:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo"><img src="img/image-1.png" alt="Ranjith Kumar logo" onerror="this.style.display='none'"/></div>
+  <ul class="nav-links">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About me</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact me</a></li>
+  </ul>
+  <a href="https://wa.me/919345416467" target="_blank" rel="noopener" class="btn-primary nav-cta">Hire Me</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#hero" onclick="closeMobile()">Home</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#about" onclick="closeMobile()">About me</a>
+  <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+  <a href="#contact" onclick="closeMobile()">Contact me</a>
+  <a href="https://wa.me/919345416467" target="_blank" rel="noopener" class="btn-primary" onclick="closeMobile()">Hire Me</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-greeting">Hi I am</p>
+      <h1 class="hero-name">Ranjith Kumar</h1>
+      <div class="hero-title orange-text">UI/UX designer</div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">1yr+</span>
+          <span class="hero-stat-label">Experience</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">10+</span>
+          <span class="hero-stat-label">Projects done</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">10+</span>
+          <span class="hero-stat-label">Happy Clients</span>
+        </div>
+      </div>
+
+      <div class="hero-btns">
+        <a href="https://wa.me/919345416467" target="_blank" rel="noopener" class="btn-primary">Hire Me</a>
+        <a href="https://drive.google.com/file/d/168gURdSkvfjNwM5Qnaf_fFbdvERdSQAy/view?usp=drive_link" target="_blank" rel="noopener" class="btn-outline">Download CV</a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <img src="img/photo.png" alt="Ranjith Kumar" onerror="this.src='https://placehold.co/520x520/1e1e1e/fd6f00?text=RK'"/>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="center">
+      <h2 class="section-title">Services</h2>
+      <p class="section-sub">Creating intuitive and engaging digital experiences through research, wireframing, prototyping, and user-centered design.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <img class="service-icon" src="img/uiux-icon.svg" alt="UI/UX Design" onerror="this.src='https://placehold.co/64/121212/fd6f00?text=✦'"/>
+        <div class="service-name">UI/UX Design</div>
+        <p class="service-desc">Creating intuitive and engaging digital experiences through research, wireframing, prototyping, and user-centered design.</p>
+      </div>
+      <div class="service-card">
+        <img class="service-icon" src="img/web-icon.svg" alt="Website Design" onerror="this.src='https://placehold.co/64/121212/fd6f00?text=◻'"/>
+        <div class="service-name">Website Design</div>
+        <p class="service-desc">Designing responsive, modern, and conversion-focused websites that elevate brands and improve user engagement.</p>
+      </div>
+      <div class="service-card">
+        <img class="service-icon" src="img/graphic-icon.svg" alt="Graphic Design" onerror="this.src='https://placehold.co/64/121212/fd6f00?text=◈'"/>
+        <div class="service-name">Graphic Design</div>
+        <p class="service-desc">Developing creative visual solutions for branding, marketing materials, social media, and print production.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="center">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-sub">Designing Experiences That Matter</p>
+    </div>
+    <div class="about-inner">
+      <div class="about-photo">
+        <img src="img/about-photo.png" alt="About Ranjith" onerror="this.src='https://placehold.co/480x580/1e1e1e/fd6f00?text=Ranjith'"/>
+      </div>
+      <div class="about-text">
+        <p class="about-desc">I'm a passionate UI/UX Designer and Graphic Designer with experience creating user-centered digital products, branding solutions, and responsive web experiences. With a strong foundation in design thinking, visual storytelling, and user research, I focus on crafting interfaces that are functional, elegant, and impactful. My goal is simple: create meaningful experiences that solve real problems while maintaining exceptional visual quality.</p>
+        <a href="https://drive.google.com/file/d/168gURdSkvfjNwM5Qnaf_fFbdvERdSQAy/view?usp=drive_link" target="_blank" rel="noopener" class="btn-primary about-download">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="skills-grid">
+      <!-- Figma -->
+      <div class="skill-item">
+        <div class="skill-ring">
+          <svg viewBox="0 0 126 126"><circle cx="63" cy="63" r="58" fill="none" stroke="rgba(253,111,0,.15)" stroke-width="4"/><circle cx="63" cy="63" r="58" fill="none" stroke="url(#og)" stroke-width="4" stroke-dasharray="364" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 63 63)"/><defs><linearGradient id="og" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fd6f00"/><stop offset="100%" stop-color="#e46400"/></linearGradient></defs></svg>
+          <div class="skill-ring-inner">
+            <img src="img/image.svg" alt="Figma" onerror="this.outerHTML='<span style=&quot;font-size:2rem&quot;>🎨</span>'"/>
+          </div>
+        </div>
+        <div class="skill-pct orange-grad-text">100%</div>
+        <div class="skill-label">Figma</div>
+      </div>
+      <!-- Adobe XD -->
+      <div class="skill-item">
+        <div class="skill-ring">
+          <svg viewBox="0 0 126 126"><circle cx="63" cy="63" r="58" fill="none" stroke="rgba(253,111,0,.15)" stroke-width="4"/><circle cx="63" cy="63" r="58" fill="none" stroke="url(#og)" stroke-width="4" stroke-dasharray="364" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 63 63)"/></svg>
+          <div class="skill-ring-inner">
+            <img src="img/group-4.png" alt="Adobe XD" onerror="this.outerHTML='<span style=&quot;font-size:2rem&quot;>🖥</span>'"/>
+          </div>
+        </div>
+        <div class="skill-pct orange-grad-text">100%</div>
+        <div class="skill-label">Adobe XD</div>
+      </div>
+      <!-- Photoshop -->
+      <div class="skill-item">
+        <div class="skill-ring">
+          <svg viewBox="0 0 126 126"><circle cx="63" cy="63" r="58" fill="none" stroke="rgba(253,111,0,.15)" stroke-width="4"/><circle cx="63" cy="63" r="58" fill="none" stroke="url(#og)" stroke-width="4" stroke-dasharray="364" stroke-dashoffset="18" stroke-linecap="round" transform="rotate(-90 63 63)"/></svg>
+          <div class="skill-ring-inner">
+            <img src="img/group-5.png" alt="Photoshop" onerror="this.outerHTML='<span style=&quot;font-size:2rem&quot;>🖼</span>'"/>
+          </div>
+        </div>
+        <div class="skill-pct orange-grad-text">95%</div>
+        <div class="skill-label">Adobe Photoshop</div>
+      </div>
+      <!-- Illustrator -->
+      <div class="skill-item">
+        <div class="skill-ring">
+          <svg viewBox="0 0 126 126"><circle cx="63" cy="63" r="58" fill="none" stroke="rgba(253,111,0,.15)" stroke-width="4"/><circle cx="63" cy="63" r="58" fill="none" stroke="url(#og)" stroke-width="4" stroke-dasharray="364" stroke-dashoffset="73" stroke-linecap="round" transform="rotate(-90 63 63)"/></svg>
+          <div class="skill-ring-inner">
+            <img src="img/group-6.png" alt="Illustrator" onerror="this.outerHTML='<span style=&quot;font-size:2rem&quot;>✏️</span>'"/>
+          </div>
+        </div>
+        <div class="skill-pct orange-grad-text">80%</div>
+        <div class="skill-label">Adobe Illustrator</div>
+      </div>
+      <!-- Canva -->
+      <div class="skill-item">
+        <div class="skill-ring">
+          <svg viewBox="0 0 126 126"><circle cx="63" cy="63" r="58" fill="none" stroke="rgba(253,111,0,.15)" stroke-width="4"/><circle cx="63" cy="63" r="58" fill="none" stroke="url(#og)" stroke-width="4" stroke-dasharray="364" stroke-dashoffset="18" stroke-linecap="round" transform="rotate(-90 63 63)"/></svg>
+          <div class="skill-ring-inner">
+            <img src="img/vector-5.svg" alt="Canva" onerror="this.outerHTML='<span style=&quot;font-size:2rem&quot;>🖌</span>'"/>
+          </div>
+        </div>
+        <div class="skill-pct orange-grad-text">95%</div>
+        <div class="skill-label">Canva</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-inner">
+    <div class="center">
+      <h2 class="section-title">Portfolio</h2>
+    </div>
+    <div class="portfolio-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="website">Website Design</button>
+      <button class="filter-btn" data-filter="app">App Mobile Design</button>
+      <button class="filter-btn" data-filter="dashboard">Dashboard Design</button>
+      <button class="filter-btn" data-filter="graphic">Graphic Design</button>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item" data-cat="website"><img src="img/rectangle-21.png" alt="Project 1" onerror="this.src='https://placehold.co/415x415/1e1e1e/fd6f00?text=Project'"/><div class="portfolio-caption"><span class="name">Name Project</span><span class="cat">Website Design</span></div></div>
+      <div class="portfolio-item" data-cat="app"><img src="img/rectangle-26-3.png" alt="Project 2" onerror="this.src='https://placehold.co/415x415/1e1e1e/fd6f00?text=Project'"/><div class="portfolio-caption"><span class="name">Name Project</span><span class="cat">App Design</span></div></div>
+      <div class="portfolio-item" data-cat="dashboard"><img src="img/rectangle-22-2.png" alt="Project 3" onerror="this.src='https://placehold.co/415x415/1e1e1e/fd6f00?text=Project'"/><div class="portfolio-caption"><span class="name">Name Project</span><span class="cat">Dashboard</span></div></div>
+      <div class="portfolio-item" data-cat="graphic"><img src="img/rectangle-26.png" alt="Project 4" onerror="this.src='https://placehold.co/415x415/1e1e1e/fd6f00?text=Project'"/><div class="portfolio-caption"><span class="name">Name Project</span><span class="cat">Graphic Design</span></div></div>
+      <div class="portfolio-item" data-cat="website"><img src="img/image.png" alt="Project 5" onerror="this.src='https://placehold.co/415x415/1e1e1e/fd6f00?text=Project'"/><div class="portfolio-caption"><span class="name">Name Project</span><span class="cat">Website Design</span></div></div>
+      <div class="portfolio-item" data-cat="app"><img src="img/rectangle-22.png" alt="Project 6" onerror="this.src='https://placehold.co/415x415/1e1e1e/fd6f00?text=Project'"/><div class="portfolio-caption"><span class="name">Name Project</span><span class="cat">App Design</span></div></div>
+      <div class="portfolio-item" data-cat="dashboard"><img src="img/rectangle-21-2.png" alt="Project 7" onerror="this.src='https://placehold.co/415x415/1e1e1e/fd6f00?text=Project'"/><div class="portfolio-caption"><span class="name">Name Project</span><span class="cat">Dashboard</span></div></div>
+      <div class="portfolio-item" data-cat="graphic"><img src="img/rectangle-22-3.png" alt="Project 8" onerror="this.src='https://placehold.co/415x415/1e1e1e/fd6f00?text=Project'"/><div class="portfolio-caption"><span class="name">Name Project</span><span class="cat">Graphic Design</span></div></div>
+      <div class="portfolio-item" data-cat="website"><img src="img/rectangle-26-2.png" alt="Project 9" onerror="this.src='https://placehold.co/415x415/1e1e1e/fd6f00?text=Project'"/><div class="portfolio-caption"><span class="name">Name Project</span><span class="cat">Website Design</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="center">
+      <h2 class="section-title">Contact me</h2>
+      <p class="section-sub">Cultivating Connections: Reach Out And Connect With Me</p>
+    </div>
+    <form class="contact-form" onsubmit="return false">
+      <div class="form-row">
+        <input class="form-field" type="text" placeholder="Name"/>
+        <input class="form-field" type="email" placeholder="Email"/>
+      </div>
+      <div class="form-row">
+        <input class="form-field" type="tel" placeholder="Phone Number"/>
+        <select class="form-field">
+          <option value="" disabled selected>Service Of Interest</option>
+          <option>UI/UX Design</option>
+          <option>Website Design</option>
+          <option>Graphic Design</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <input class="form-field" type="text" placeholder="Timeline"/>
+        <textarea class="form-field" rows="5" placeholder="Project Details..."></textarea>
+      </div>
+      <div class="form-submit">
+        <button class="btn-outline" type="submit">Send</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><img src="img/image-1-2.png" alt="Logo" onerror="this.style.display='none'"/></div>
+  <ul class="footer-nav">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About me</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact me</a></li>
+  </ul>
+  <div class="footer-icons-row">
+    <a href="mailto:ranjithkumar35105@gmail.com" class="footer-social-item" style="text-decoration:none">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>ranjithkumar35105@gmail.com</span>
+    </a>
+    <a href="https://wa.me/919345416467" target="_blank" rel="noopener" class="footer-social-item" style="text-decoration:none">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      <span>+91 93454 16467</span>
+    </a>
+    <a href="https://www.linkedin.com/in/ranjithkumar1234/" target="_blank" rel="noopener" class="footer-social-item" style="text-decoration:none">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      <span>LinkedIn</span>
+    </a>
+    <a href="https://www.behance.net/ranjithkumar226" target="_blank" rel="noopener" class="footer-social-item" style="text-decoration:none">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8"><path d="M3 7h7a3 3 0 010 6H3V7zm0 6h8a3 3 0 010 6H3v-6z"/><path d="M15 8h6M15.5 12a4 4 0 107.5 2H15.5"/></svg>
+      <span>Behance</span>
+    </a>
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">Designed by Ranjith — UI/UX Designer</p>
+</footer>
+
+<script>
+// Hamburger
+const ham=document.getElementById('hamburger');
+const menu=document.getElementById('mobileMenu');
+const close=document.getElementById('mobileClose');
+ham.addEventListener('click',()=>menu.classList.add('open'));
+close.addEventListener('click',closeMobile);
+function closeMobile(){menu.classList.remove('open')}
+
+// Active nav on scroll
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id});
+  navLinks.forEach(a=>{
+    a.classList.remove('active');
+    if(a.getAttribute('href')==='#'+cur)a.classList.add('active');
+  });
+},{ passive:true });
+
+// Portfolio filter
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    document.querySelectorAll('.portfolio-item').forEach(item=>{
+      item.style.display=(f==='all'||item.dataset.cat===f)?'':'none';
+    });
+  });
+});
+
+// Smooth reveal on scroll
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.service-card,.portfolio-item,.skill-item').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(24px)';
+  el.style.transition='opacity .5s ease, transform .5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
